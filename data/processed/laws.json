@@ -1,0 +1,578 @@
+[
+ {
+  "law_id": "0-constitution-of-the-kingdom-of-cambodia-រដ្ឋធម្មនុញ្ញនៃព្រះរាជាណាចក្រកម្ពុជា-2025",
+  "category": 0,
+  "slug": "constitution-of-the-kingdom-of-cambodia",
+  "title_km": "រដ្ឋធម្មនុញ្ញនៃព្រះរាជាណាចក្រកម្ពុជា",
+  "year": 2025,
+  "n_articles": 307,
+  "max_article_no": 160
+ },
+ {
+  "law_id": "1-civil-code-of-the-kingdom-of-cambodia-ក្រមរដ្ឋប្បវេណីនៃព្រះរាជាណាចក្រកម្ពុជា",
+  "category": 1,
+  "slug": "civil-code-of-the-kingdom-of-cambodia",
+  "title_km": "ក្រមរដ្ឋប្បវេណីនៃព្រះរាជាណាចក្រកម្ពុជា",
+  "year": null,
+  "n_articles": 1305,
+  "max_article_no": 1305
+ },
+ {
+  "law_id": "1-code-of-civil-procedure-ក្រមនីតិវិធីរដ្ឋប្បវេណី-2006",
+  "category": 1,
+  "slug": "code-of-civil-procedure",
+  "title_km": "ក្រមនីតិវិធីរដ្ឋប្បវេណី",
+  "year": 2006,
+  "n_articles": 588,
+  "max_article_no": 588
+ },
+ {
+  "law_id": "1-code-of-criminal-procedure-ក្រមនីតិវិធីព្រហ្មទណ្ឌ-2007",
+  "category": 1,
+  "slug": "code-of-criminal-procedure",
+  "title_km": "ក្រមនីតិវិធីព្រហ្មទណ្ឌ",
+  "year": 2007,
+  "n_articles": 617,
+  "max_article_no": 612
+ },
+ {
+  "law_id": "2-law-on-organization-of-courts-ច្បាប់ស្តីពីការរៀបចំអង្គការតុលាការ-2014",
+  "category": 2,
+  "slug": "law-on-organization-of-courts",
+  "title_km": "ច្បាប់ស្តីពីការរៀបចំអង្គការតុលាការ",
+  "year": 2014,
+  "n_articles": 89,
+  "max_article_no": 91
+ },
+ {
+  "law_id": "2-law-on-peaceful-demonstration-ច្បាប់ស្តីពីការធ្វើបាតុកម្មដោយសន្តិវិធី-2009",
+  "category": 2,
+  "slug": "law-on-peaceful-demonstration",
+  "title_km": "ច្បាប់ស្តីពីការធ្វើបាតុកម្មដោយសន្តិវិធី",
+  "year": 2009,
+  "n_articles": 30,
+  "max_article_no": 30
+ },
+ {
+  "law_id": "2-law-on-press-regime-ច្បាប់_ស្តីពីរបប_សារព័ត៌មាន-1995",
+  "category": 2,
+  "slug": "law-on-press-regime",
+  "title_km": "ច្បាប់ ស្តីពីរបប សារព័ត៌មាន",
+  "year": 1995,
+  "n_articles": 22,
+  "max_article_no": 21
+ },
+ {
+  "law_id": "2-law-on-statute-of-judges-and-prosecutors-ច្បាប់ស្តីពីលក្ខន្តិកៈចៅក្រម-2014",
+  "category": 2,
+  "slug": "law-on-statute-of-judges-and-prosecutors",
+  "title_km": "ច្បាប់ស្តីពីលក្ខន្តិកៈចៅក្រម",
+  "year": 2014,
+  "n_articles": 111,
+  "max_article_no": 111
+ },
+ {
+  "law_id": "2-law-on-supreme-council-of-magistracy-ច្បាប់ស្តីពីឧត្តមក្រុមប្រឹក្សានៃអង្គចៅក្រម-2014",
+  "category": 2,
+  "slug": "law-on-supreme-council-of-magistracy",
+  "title_km": "ច្បាប់ស្តីពីឧត្តមក្រុមប្រឹក្សានៃអង្គចៅក្រម",
+  "year": 2014,
+  "n_articles": 31,
+  "max_article_no": 31
+ },
+ {
+  "law_id": "2-three-fundamental-laws-on-judiciary-ច្បាប់គោលទាំងបី",
+  "category": 2,
+  "slug": "three-fundamental-laws-on-judiciary",
+  "title_km": "ច្បាប់គោលទាំងបី",
+  "year": null,
+  "n_articles": 233,
+  "max_article_no": 111
+ },
+ {
+  "law_id": "3-law-on-council-of-ministers-ការរៀបចំនិងការប្រព្រឹត្តទៅនៃគណៈរដ្ឋមន្ត្រី-2018",
+  "category": 3,
+  "slug": "law-on-council-of-ministers",
+  "title_km": "ការរៀបចំនិងការប្រព្រឹត្តទៅនៃគណៈរដ្ឋមន្ត្រី",
+  "year": 2018,
+  "n_articles": 59,
+  "max_article_no": 59
+ },
+ {
+  "law_id": "3-law-on-cvs-id-ច្បាប់ស្តីពីអត្រានុកូលដ្ឋាន-ស្ថិតិអត្រានុកូលដ្ឋាន",
+  "category": 3,
+  "slug": "law-on-cvs-id",
+  "title_km": "ច្បាប់ស្តីពីអត្រានុកូលដ្ឋាន-ស្ថិតិអត្រានុកូលដ្ឋាន",
+  "year": null,
+  "n_articles": 180,
+  "max_article_no": 182
+ },
+ {
+  "law_id": "3-law-on-drug-control-ច្បាប់ស្តីពីការត្រួតពិនិត្យគ្រឿងញៀន-2012",
+  "category": 3,
+  "slug": "law-on-drug-control",
+  "title_km": "ច្បាប់ស្តីពីការត្រួតពិនិត្យគ្រឿងញៀន",
+  "year": 2012,
+  "n_articles": 132,
+  "max_article_no": 125
+ },
+ {
+  "law_id": "3-law-on-investment-ច្បាប់ស្តីពីវិនិយោគនៃព្រះរាជាណាចក្រកម្ពុជា-2021",
+  "category": 3,
+  "slug": "law-on-investment",
+  "title_km": "ច្បាប់ស្តីពីវិនិយោគនៃព្រះរាជាណាចក្រកម្ពុជា",
+  "year": 2021,
+  "n_articles": 42,
+  "max_article_no": 42
+ },
+ {
+  "law_id": "3-law-on-khmer-nationality-ច្បាប់ស្តីពីសញ្ជាតិខ្មែរ-2018",
+  "category": 3,
+  "slug": "law-on-khmer-nationality",
+  "title_km": "ច្បាប់ស្តីពីសញ្ជាតិខ្មែរ",
+  "year": 2018,
+  "n_articles": 38,
+  "max_article_no": 38
+ },
+ {
+  "law_id": "3-law-on-nationality-amendments-ច្បាប់ស្តីពីសញ្ជាតិ-2025",
+  "category": 3,
+  "slug": "law-on-nationality-amendments",
+  "title_km": "ច្បាប់ស្តីពីសញ្ជាតិ",
+  "year": 2025,
+  "n_articles": 45,
+  "max_article_no": 38
+ },
+ {
+  "law_id": "3-law-on-prisons-ច្បាប់ស្តីពន្ធនាគារ-2011",
+  "category": 3,
+  "slug": "law-on-prisons",
+  "title_km": "ច្បាប់ស្តីពន្ធនាគារ",
+  "year": 2011,
+  "n_articles": 74,
+  "max_article_no": 74
+ },
+ {
+  "law_id": "3-law-on-public-finance-system-ច្បាប់ស្តីពីប្រព័ន្ធហិរញ្ញវត្ថុសាធារណៈ-2023",
+  "category": 3,
+  "slug": "law-on-public-finance-system",
+  "title_km": "ច្បាប់ស្តីពីប្រព័ន្ធហិរញ្ញវត្ថុសាធារណៈ",
+  "year": 2023,
+  "n_articles": 109,
+  "max_article_no": 109
+ },
+ {
+  "law_id": "3-law-on-taxation-ច្បាប់ស្តីពីសារពើពន្ធ-2023",
+  "category": 3,
+  "slug": "law-on-taxation",
+  "title_km": "ច្បាប់ស្តីពីសារពើពន្ធ",
+  "year": 2023,
+  "n_articles": 255,
+  "max_article_no": 255
+ },
+ {
+  "law_id": "4-environment-and-natural-resources-code-ក្រមបរិស្ថាននិងធនធានធម្មជាតិ-2023",
+  "category": 4,
+  "slug": "environment-and-natural-resources-code",
+  "title_km": "ក្រមបរិស្ថាននិងធនធានធម្មជាតិ",
+  "year": 2023,
+  "n_articles": 866,
+  "max_article_no": 865
+ },
+ {
+  "law_id": "4-law-on-admin-mgmt-communes-sangkat-ច្បាប់ស្តីពីការគ្រប់គ្រងរដ្ឋបាលឃុំ-សង្កាត់-2001",
+  "category": 4,
+  "slug": "law-on-admin-mgmt-communes-sangkat",
+  "title_km": "ច្បាប់ស្តីពីការគ្រប់គ្រងរដ្ឋបាលឃុំ-សង្កាត់",
+  "year": 2001,
+  "n_articles": 90,
+  "max_article_no": 90
+ },
+ {
+  "law_id": "4-law-on-anti-proliferation-wmd-financing-ច្បាប់ស្តីពីការប្រឆាំងហិរញ្ញប្បទាន-2020",
+  "category": 4,
+  "slug": "law-on-anti-proliferation-wmd-financing",
+  "title_km": "ច្បាប់ស្តីពីការប្រឆាំងហិរញ្ញប្បទាន",
+  "year": 2020,
+  "n_articles": 24,
+  "max_article_no": 24
+ },
+ {
+  "law_id": "4-law-on-competition-ច្បាប់ស្តីពីការប្រកួតប្រជែង-2021",
+  "category": 4,
+  "slug": "law-on-competition",
+  "title_km": "ច្បាប់ស្តីពីការប្រកួតប្រជែង",
+  "year": 2021,
+  "n_articles": 41,
+  "max_article_no": 41
+ },
+ {
+  "law_id": "4-law-on-consumer-protection-ច្បាប់ស្តីពីកិច្ចការពារអ្នកប្រើប្រាស់-2019",
+  "category": 4,
+  "slug": "law-on-consumer-protection",
+  "title_km": "ច្បាប់ស្តីពីកិច្ចការពារអ្នកប្រើប្រាស់",
+  "year": 2019,
+  "n_articles": 51,
+  "max_article_no": 51
+ },
+ {
+  "law_id": "4-law-on-customs-ច្បាប់ស្តីពីគយ-2007",
+  "category": 4,
+  "slug": "law-on-customs",
+  "title_km": "ច្បាប់ស្តីពីគយ",
+  "year": 2007,
+  "n_articles": 79,
+  "max_article_no": 80
+ },
+ {
+  "law_id": "4-law-on-e-commerce-ច្បាប់ស្តីពីពាណិជ្ជកម្មតាមប្រព័ន្ធអេឡិចត្រូនិក-2019",
+  "category": 4,
+  "slug": "law-on-e-commerce",
+  "title_km": "ច្បាប់ស្តីពីពាណិជ្ជកម្មតាមប្រព័ន្ធអេឡិចត្រូនិក",
+  "year": 2019,
+  "n_articles": 67,
+  "max_article_no": 67
+ },
+ {
+  "law_id": "4-law-on-juvenile-justice-ច្បាប់ស្តីពីយុត្តិធម៌អនីតិជន-2016",
+  "category": 4,
+  "slug": "law-on-juvenile-justice",
+  "title_km": "ច្បាប់ស្តីពីយុត្តិធម៌អនីតិជន",
+  "year": 2016,
+  "n_articles": 92,
+  "max_article_no": 89
+ },
+ {
+  "law_id": "4-law-on-land-and-construction-ច្បាប់ស្តីពីការរៀបចំទឹកដី-1994",
+  "category": 4,
+  "slug": "law-on-land-and-construction",
+  "title_km": "ច្បាប់ស្តីពីការរៀបចំទឹកដី",
+  "year": 1994,
+  "n_articles": 23,
+  "max_article_no": 23
+ },
+ {
+  "law_id": "4-law-on-mutual-legal-assistance-ច្បាប់ស្តីពីការជួយគ្នាទៅវិញទៅមក",
+  "category": 4,
+  "slug": "law-on-mutual-legal-assistance",
+  "title_km": "ច្បាប់ស្តីពីការជួយគ្នាទៅវិញទៅមក",
+  "year": null,
+  "n_articles": 47,
+  "max_article_no": 44
+ },
+ {
+  "law_id": "4-law-on-statute-of-lawyers-ច្បាប់ស្តីពីលក្ខន្តិកៈមេធាវី-1995",
+  "category": 4,
+  "slug": "law-on-statute-of-lawyers",
+  "title_km": "ច្បាប់ស្តីពីលក្ខន្តិកៈមេធាវី",
+  "year": 1995,
+  "n_articles": 90,
+  "max_article_no": 90
+ },
+ {
+  "law_id": "5-law-on-civil-fine-procedure-ច្បាប់ស្តីពីនីតិវិធីនៃការពិន័យស៊ីវិល-2008",
+  "category": 5,
+  "slug": "law-on-civil-fine-procedure",
+  "title_km": "ច្បាប់ស្តីពីនីតិវិធីនៃការពិន័យស៊ីវិល",
+  "year": 2008,
+  "n_articles": 7,
+  "max_article_no": 7
+ },
+ {
+  "law_id": "5-law-on-commercial-arbitration-ច្បាប់ស្តីពីមជ្ឈត្តការផ្នែកពាណិជ្ជកម្ម-2006",
+  "category": 5,
+  "slug": "law-on-commercial-arbitration",
+  "title_km": "ច្បាប់ស្តីពីមជ្ឈត្តការផ្នែកពាណិជ្ជកម្ម",
+  "year": 2006,
+  "n_articles": 47,
+  "max_article_no": 47
+ },
+ {
+  "law_id": "5-law-on-construction-ច្បាប់ស្តីពីសំណង់-2019",
+  "category": 5,
+  "slug": "law-on-construction",
+  "title_km": "ច្បាប់ស្តីពីសំណង់",
+  "year": 2019,
+  "n_articles": 111,
+  "max_article_no": 111
+ },
+ {
+  "law_id": "5-law-on-copyrights-ច្បាប់ស្តីពីសិទ្ធិអ្នកនិពន្ធ-2003",
+  "category": 5,
+  "slug": "law-on-copyrights",
+  "title_km": "ច្បាប់ស្តីពីសិទ្ធិអ្នកនិពន្ធ",
+  "year": 2003,
+  "n_articles": 69,
+  "max_article_no": 69
+ },
+ {
+  "law_id": "5-law-on-establishment-of-moj-ច្បាប់ស្តីពីការបង្កើតក្រសួងយុត្តិធម៌-1996",
+  "category": 5,
+  "slug": "law-on-establishment-of-moj",
+  "title_km": "ច្បាប់ស្តីពីការបង្កើតក្រសួងយុត្តិធម៌",
+  "year": 1996,
+  "n_articles": 6,
+  "max_article_no": 6
+ },
+ {
+  "law_id": "5-law-on-expropriation-ច្បាប់ស្តីពីអស្សាមិករណ៍-2010",
+  "category": 5,
+  "slug": "law-on-expropriation",
+  "title_km": "ច្បាប់ស្តីពីអស្សាមិករណ៍",
+  "year": 2010,
+  "n_articles": 39,
+  "max_article_no": 39
+ },
+ {
+  "law_id": "5-law-on-food-safety-ច្បាប់ស្តីពីសុវត្ថិភាពម្ហូបអាហារ",
+  "category": 5,
+  "slug": "law-on-food-safety",
+  "title_km": "ច្បាប់ស្តីពីសុវត្ថិភាពម្ហូបអាហារ",
+  "year": null,
+  "n_articles": 42,
+  "max_article_no": 43
+ },
+ {
+  "law_id": "5-law-on-insolvency-ច្បាប់ស្តីពីក្ស័យធន-2007",
+  "category": 5,
+  "slug": "law-on-insolvency",
+  "title_km": "ច្បាប់ស្តីពីក្ស័យធន",
+  "year": 2007,
+  "n_articles": 84,
+  "max_article_no": 97
+ },
+ {
+  "law_id": "5-law-on-negotiable-instruments-ច្បាប់ស្តីពីឧបករណ៍់អាចជួញដូរបាន-2005",
+  "category": 5,
+  "slug": "law-on-negotiable-instruments",
+  "title_km": "ច្បាប់ស្តីពីឧបករណ៍់អាចជួញដូរបាន",
+  "year": 2005,
+  "n_articles": 234,
+  "max_article_no": 234
+ },
+ {
+  "law_id": "5-law-on-non-bank-financial-services-ច្បាប់ស្តីពីសេវាហិរញ្ញវត្ថុមិនមែនធនាគារ-2021",
+  "category": 5,
+  "slug": "law-on-non-bank-financial-services",
+  "title_km": "ច្បាប់ស្តីពីសេវាហិរញ្ញវត្ថុមិនមែនធនាគារ",
+  "year": 2021,
+  "n_articles": 25,
+  "max_article_no": 25
+ },
+ {
+  "law_id": "5-law-on-public-procurement-ច្បាប់ស្តីពីលទ្ធកម្មសាធារណៈ-2023",
+  "category": 5,
+  "slug": "law-on-public-procurement",
+  "title_km": "ច្បាប់ស្តីពីលទ្ធកម្មសាធារណៈ",
+  "year": 2023,
+  "n_articles": 87,
+  "max_article_no": 87
+ },
+ {
+  "law_id": "5-law-on-road-traffic-ច្បាប់ស្តីពីចរាចរណ៍ផ្លូវគោក-2017",
+  "category": 5,
+  "slug": "law-on-road-traffic",
+  "title_km": "ច្បាប់ស្តីពីចរាចរណ៍ផ្លូវគោក",
+  "year": 2017,
+  "n_articles": 100,
+  "max_article_no": 92
+ },
+ {
+  "law_id": "5-law-on-roads-ច្បាប់ស្តីពីផ្លូវថ្នល់-2014",
+  "category": 5,
+  "slug": "law-on-roads",
+  "title_km": "ច្បាប់ស្តីពីផ្លូវថ្នល់",
+  "year": 2014,
+  "n_articles": 81,
+  "max_article_no": 81
+ },
+ {
+  "law_id": "5-law-on-statute-of-senate-ច្បាប់ស្តីពីលក្ខន្តិកៈព្រឹទ្ធសភា-2008",
+  "category": 5,
+  "slug": "law-on-statute-of-senate",
+  "title_km": "ច្បាប់ស្តីពីលក្ខន្តិកៈព្រឹទ្ធសភា",
+  "year": 2008,
+  "n_articles": 27,
+  "max_article_no": 27
+ },
+ {
+  "law_id": "6-financial-regime-sub-national-របបហិរញ្ញវត្ថុ",
+  "category": 6,
+  "slug": "financial-regime-sub-national",
+  "title_km": "របបហិរញ្ញវត្ថុ",
+  "year": null,
+  "n_articles": 56,
+  "max_article_no": 56
+ },
+ {
+  "law_id": "6-law-on-clean-water-management-ច្បាប់ស្តីពីការគ្រប់គ្រងទឹកស្អាត-2023",
+  "category": 6,
+  "slug": "law-on-clean-water-management",
+  "title_km": "ច្បាប់ស្តីពីការគ្រប់គ្រងទឹកស្អាត",
+  "year": 2023,
+  "n_articles": 66,
+  "max_article_no": 65
+ },
+ {
+  "law_id": "6-law-on-fisheries-ច្បាប់ស្តីពីជលផល-2025",
+  "category": 6,
+  "slug": "law-on-fisheries",
+  "title_km": "ច្បាប់ស្តីពីជលផល",
+  "year": 2025,
+  "n_articles": 99,
+  "max_article_no": 104
+ },
+ {
+  "law_id": "6-law-on-forestry-ច្បាប់ស្តីពីព្រៃឈើ-2002",
+  "category": 6,
+  "slug": "law-on-forestry",
+  "title_km": "ច្បាប់ស្តីពីព្រៃឈើ",
+  "year": 2002,
+  "n_articles": 109,
+  "max_article_no": 109
+ },
+ {
+  "law_id": "6-law-on-geographical-indications-ច្បាប់ស្តីពីម៉ាកសម្គាល់ភូមិសាស្រ្តទំនិញ-2014",
+  "category": 6,
+  "slug": "law-on-geographical-indications",
+  "title_km": "ច្បាប់ស្តីពីម៉ាកសម្គាល់ភូមិសាស្រ្តទំនិញ",
+  "year": 2014,
+  "n_articles": 41,
+  "max_article_no": 41
+ },
+ {
+  "law_id": "6-law-on-government-securities-ច្បាប់ស្តីពីមូលបត្ររដ្ឋ-2020",
+  "category": 6,
+  "slug": "law-on-government-securities",
+  "title_km": "ច្បាប់ស្តីពីមូលបត្ររដ្ឋ",
+  "year": 2020,
+  "n_articles": 16,
+  "max_article_no": 16
+ },
+ {
+  "law_id": "6-law-on-petroleum-mgmt-ច្បាប់ស្តីពីការគ្រប់គ្រងប្រេងកាត-2019",
+  "category": 6,
+  "slug": "law-on-petroleum-mgmt",
+  "title_km": "ច្បាប់ស្តីពីការគ្រប់គ្រងប្រេងកាត",
+  "year": 2019,
+  "n_articles": 71,
+  "max_article_no": 72
+ },
+ {
+  "law_id": "6-law-on-rules-of-origin-ច្បាប់ស្តីពីវិធានដើមកំណើតទំនិញ-2023",
+  "category": 6,
+  "slug": "law-on-rules-of-origin",
+  "title_km": "ច្បាប់ស្តីពីវិធានដើមកំណើតទំនិញ",
+  "year": 2023,
+  "n_articles": 35,
+  "max_article_no": 35
+ },
+ {
+  "law_id": "6-law-on-tourism-ច្បាប់ស្តីពីទេសចរណ៍-2009",
+  "category": 6,
+  "slug": "law-on-tourism",
+  "title_km": "ច្បាប់ស្តីពីទេសចរណ៍",
+  "year": 2009,
+  "n_articles": 77,
+  "max_article_no": 77
+ },
+ {
+  "law_id": "6-law-on-trade-remedies-ច្បាប់ស្តីពីឧបាស្រ័យពាណិជ្ជកម្ម-2017",
+  "category": 6,
+  "slug": "law-on-trade-remedies",
+  "title_km": "ច្បាប់ស្តីពីឧបាស្រ័យពាណិជ្ជកម្ម",
+  "year": 2017,
+  "n_articles": 45,
+  "max_article_no": 45
+ },
+ {
+  "law_id": "6-law-on-trusts-ច្បាប់ស្តីពីបរធនបាលកិច្ច-2019",
+  "category": 6,
+  "slug": "law-on-trusts",
+  "title_km": "ច្បាប់ស្តីពីបរធនបាលកិច្ច",
+  "year": 2019,
+  "n_articles": 54,
+  "max_article_no": 57
+ },
+ {
+  "law_id": "6-sub-decree-126-co-owner-building-management-អនុក្រឹត្យលេខ១២៦-២០០៩",
+  "category": 6,
+  "slug": "sub-decree-126-co-owner-building-management",
+  "title_km": "អនុក្រឹត្យលេខ១២៦",
+  "year": 2009,
+  "n_articles": 27,
+  "max_article_no": 27
+ },
+ {
+  "law_id": "6-sub-decree-130-moj-អនុក្រឹត្យលេខ១៣០-ក្រសួងយុត្តិធម៌",
+  "category": 6,
+  "slug": "sub-decree-130-moj",
+  "title_km": "អនុក្រឹត្យលេខ១៣០-ក្រសួងយុត្តិធម៌",
+  "year": null,
+  "n_articles": 52,
+  "max_article_no": 52
+ },
+ {
+  "law_id": "6-sub-decree-48-salary-tax-thresholds-អនុក្រឹត្យលេខ៤៨-២០២៤",
+  "category": 6,
+  "slug": "sub-decree-48-salary-tax-thresholds",
+  "title_km": "អនុក្រឹត្យលេខ៤៨",
+  "year": 2024,
+  "n_articles": 6,
+  "max_article_no": 6
+ },
+ {
+  "law_id": "7-law-on-inland-waterway-ច្បាប់ស្តីពីការដឹកជញ្ជូនតាមផ្លូវទឹក-2024",
+  "category": 7,
+  "slug": "law-on-inland-waterway",
+  "title_km": "ច្បាប់ស្តីពីការដឹកជញ្ជូនតាមផ្លូវទឹក",
+  "year": 2024,
+  "n_articles": 271,
+  "max_article_no": 253
+ },
+ {
+  "law_id": "7-law-on-mgmt-commercial-gambling-ច្បាបស្តីពីការគ្រប់គ្រងល្បែងពាណិជ្ជកម្ម-2020",
+  "category": 7,
+  "slug": "law-on-mgmt-commercial-gambling",
+  "title_km": "ច្បាបស្តីពីការគ្រប់គ្រងល្បែងពាណិជ្ជកម្ម",
+  "year": 2020,
+  "n_articles": 95,
+  "max_article_no": 97
+ },
+ {
+  "law_id": "7-law-on-plant-protection-ច្បាប់ស្តីពីការការពាររុក្ខជាតិ-2022",
+  "category": 7,
+  "slug": "law-on-plant-protection",
+  "title_km": "ច្បាប់ស្តីពីការការពាររុក្ខជាតិ",
+  "year": 2022,
+  "n_articles": 112,
+  "max_article_no": 113
+ },
+ {
+  "law_id": "7-law-on-sewage-system-ច្បាប់ស្តីពីប្រព័ន្ធទឹកកខ្វក់-2024",
+  "category": 7,
+  "slug": "law-on-sewage-system",
+  "title_km": "ច្បាប់ស្តីពីប្រព័ន្ធទឹកកខ្វក់",
+  "year": 2024,
+  "n_articles": 111,
+  "max_article_no": 113
+ },
+ {
+  "law_id": "7-law-on-strong-acid-ច្បាប់ស្តីពីការគ្រប់គ្រងអាស៊ីដខ្លាំង",
+  "category": 7,
+  "slug": "law-on-strong-acid",
+  "title_km": "ច្បាប់ស្តីពីការគ្រប់គ្រងអាស៊ីដខ្លាំង",
+  "year": null,
+  "n_articles": 27,
+  "max_article_no": 27
+ },
+ {
+  "law_id": "7-law-on-suppression-of-gambling-ច្បាប់ស្តីពីការបង្រ្កាបល្បែងស៊ីសង-1996",
+  "category": 7,
+  "slug": "law-on-suppression-of-gambling",
+  "title_km": "ច្បាប់ស្តីពីការបង្រ្កាបល្បែងស៊ីសង",
+  "year": 1996,
+  "n_articles": 14,
+  "max_article_no": 13
+ }
+]

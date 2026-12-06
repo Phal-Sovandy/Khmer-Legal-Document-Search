@@ -1,0 +1,8 @@
+numpy
+fastapi
+uvicorn[standard]
+
+# Optional, for semantic search later (~6 GB incl. model download):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+#   pip install sentence-transformers
+#   python src/build_index.py          (without --no-dense)
