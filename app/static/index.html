@@ -200,6 +200,15 @@
     background-size: 200% 100%; animation: shimmer 1.2s infinite linear; }
   @keyframes shimmer { to { background-position: -200% 0; } }
 
+  .foot {
+    max-width: 760px; margin: 0 auto; padding: 36px 24px 44px; text-align: center;
+    font-size: 13px; line-height: 1.9; color: var(--muted);
+  }
+  .foot .rule { width: 40px; height: 2px; background: var(--line); margin: 0 auto 18px; border-radius: 2px; }
+  .foot a { color: var(--gold); text-decoration: none; }
+  .foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .foot .en { font-size: 12px; margin-top: 6px; opacity: .85; }
+
   @media (max-width: 600px) {
     .hero { padding-top: 12vh; }
     .go span { display: none; }
@@ -265,6 +274,15 @@
   <div class="summary" id="summary" hidden></div>
   <div id="results"></div>
 </section>
+
+<footer class="foot">
+  <div class="rule"></div>
+  <div>ប្រភពទិន្នន័យ៖ <a href="https://github.com/rinn7e/cambodia-law-dataset" target="_blank" rel="noopener">cambodia-law-dataset</a></div>
+  <div>គម្រោងនេះគ្រាន់តែជាការអនុវត្តប្រព័ន្ធស្វែងរកព័ត៌មាន (Information Retrieval) សម្រាប់ការសិក្សាប៉ុណ្ណោះ។
+    យើងមិនទទួលខុសត្រូវចំពោះកំហុស ឬព័ត៌មានមិនត្រឹមត្រូវណាមួយនៅក្នុងទិន្នន័យឡើយ។ សូមផ្ទៀងផ្ទាត់ជាមួយឯកសារច្បាប់ផ្លូវការ។</div>
+  <div class="en">Data source: cambodia-law-dataset. This is a learning project for practising information retrieval,
+    not an official legal source. We are not responsible for any errors or inaccurate information in the data.</div>
+</footer>
 
 <script>
 const $ = s => document.querySelector(s);

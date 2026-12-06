@@ -3,6 +3,20 @@
 Search Cambodian laws (in Khmer) article by article (មាត្រា), using keyword
 search, meaning-based (semantic) search, or both combined.
 
+## Data source & disclaimer
+
+The legal texts come from
+**[cambodia-law-dataset](https://github.com/rinn7e/cambodia-law-dataset)**;
+only the Khmer-language files are used. All credit for collecting the texts
+goes to that dataset's authors.
+
+This is a learning project for practising information retrieval: parsing,
+tokenization, indexing and ranking. It is **not** an official legal source and
+not legal advice. We do not verify the legal texts and are not responsible for
+any errors, omissions or out-of-date information they contain (see also the
+known data issues below). Always check the official published version of a law
+before relying on it.
+
 ## Layout
 
 ```
