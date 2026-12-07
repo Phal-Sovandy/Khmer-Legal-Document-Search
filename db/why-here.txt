@@ -1,0 +1,1 @@
+Wanted to implement RAGs with VectorDatabase but my disk is full so couldn't install pgvector so save this for later.
