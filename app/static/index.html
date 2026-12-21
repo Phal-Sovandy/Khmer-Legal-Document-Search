@@ -124,6 +124,47 @@
   .pill select { border: 0; outline: 0; background: transparent; cursor: pointer; max-width: 280px; color: var(--ink); }
   .pill select option { background: var(--surface); color: var(--ink); }
 
+  /* BM25 k1 / b tuning */
+  .bm25 label { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13px; }
+  .bm25 sub { font-size: 10px; }
+  .bm25 input {
+    width: 52px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface-2); color: var(--ink); font-size: 13.5px; text-align: center; outline: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .bm25 input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+  .bm25 input:invalid { border-color: #c0392b; }
+  .bm25 input.changed { color: var(--gold); font-weight: 600; }
+  .bm25 .reset { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 15px; padding: 0 2px; }
+  .bm25 .reset:hover { color: var(--gold); }
+  .bm25.off { opacity: .45; }
+
+  /* searchable law picker */
+  .lawpick { position: relative; cursor: text; }
+  .lawpick input {
+    border: 0; outline: 0; background: transparent; color: var(--ink);
+    width: 280px; max-width: 60vw; text-overflow: ellipsis;
+  }
+  .lawpick input::placeholder { color: var(--ink); }
+  .lawpick:focus-within { border-color: var(--gold); box-shadow: var(--shadow), 0 0 0 3px var(--gold-soft); }
+  .lawpick:focus-within input::placeholder { color: var(--muted); }
+  .lawpick .caret { width: 14px; height: 14px; color: var(--muted); transition: transform .2s; }
+  .lawpick.open .caret { transform: rotate(180deg); }
+  .lawlist {
+    position: absolute; z-index: 50; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content;
+    max-width: min(520px, 92vw); max-height: 320px; overflow-y: auto; list-style: none; padding: 6px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg);
+    text-align: left;
+  }
+  .lawlist li {
+    padding: 7px 12px; border-radius: 9px; cursor: pointer; color: var(--ink); font-size: 14px; line-height: 1.6;
+  }
+  .lawlist li .yr { color: var(--muted); margin-left: 6px; }
+  .lawlist li.active { background: var(--gold-soft); }
+  .lawlist li[aria-selected="true"] { font-weight: 600; color: var(--gold); }
+  .lawlist li mark { background: var(--mark); color: inherit; border-radius: 3px; }
+  .lawlist .empty { color: var(--muted); cursor: default; }
+
   .examples { margin-top: 40px; }
   .examples-label { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
@@ -193,6 +234,14 @@
     color: var(--ink);
   }
 
+  .loadmore {
+    display: block; margin: 8px auto 0; padding: 10px 26px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: var(--shadow);
+    font-size: 14.5px; transition: border-color .2s, background .2s;
+  }
+  .loadmore span { color: var(--muted); font-size: 13px; }
+  .loadmore:hover { border-color: var(--gold); background: var(--gold-soft); }
+  .loadmore:disabled { opacity: .5; cursor: wait; }
   .empty { text-align: center; padding: 70px 0; color: var(--muted); }
   .empty svg { width: 46px; height: 46px; opacity: .5; margin-bottom: 10px; }
   .skeleton { height: 150px; border-radius: 16px; margin-bottom: 14px; border: 1px solid var(--line);
@@ -239,10 +288,15 @@
   </form>
 
   <div class="filters">
-    <label class="pill">
+    <div class="pill lawpick" id="lawPick">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
-      <select id="law" aria-label="ច្បាប់"><option value="">គ្រប់ច្បាប់ទាំងអស់</option></select>
-    </label>
+      <input id="lawInput" type="text" role="combobox" aria-label="ច្បាប់" aria-autocomplete="list"
+             aria-expanded="false" aria-controls="lawList" autocomplete="off" spellcheck="false"
+             placeholder="គ្រប់ច្បាប់ទាំងអស់">
+      <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      <select id="law" hidden><option value="">គ្រប់ច្បាប់ទាំងអស់</option></select>
+      <ul class="lawlist" id="lawList" role="listbox" hidden></ul>
+    </div>
     <label class="pill" id="modePill" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
       <select id="mode" aria-label="របៀប">
@@ -251,6 +305,12 @@
         <option value="dense">អត្ថន័យ</option>
       </select>
     </label>
+    <div class="pill bm25" id="bm25Pill" title="BM25 parameters (applied at query time, no re-index needed)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+      <label>k<sub>1</sub> <input id="k1" type="number" min="0" max="10" step="0.1" inputmode="decimal" aria-label="BM25 k1"></label>
+      <label>b <input id="b" type="number" min="0" max="1" step="0.05" inputmode="decimal" aria-label="BM25 b"></label>
+      <button type="button" id="bm25Reset" class="reset" title="Reset to defaults" aria-label="Reset BM25 parameters" hidden>↺</button>
+    </div>
   </div>
 
   <div class="examples">
@@ -302,21 +362,157 @@ fetch("/api/info").then(r => r.json()).then(info => {
   $("#nLaws").textContent = km(info.laws.length);
   $("#nArts").textContent = km(info.n_articles.toLocaleString("en"));
   if (info.dense) $("#modePill").hidden = false; else $("#mode").value = "bm25";
-  for (const l of info.laws) {
-    const o = document.createElement("option");
-    o.value = l.law_id; o.textContent = l.title + (l.year ? ` (${km(l.year)})` : "");
-    $("#law").append(o);
-  }
+  bm25.init(info.bm25);
+  lawPicker.init(info.laws);
   const p = new URLSearchParams(location.search);
-  if (p.get("q")) { $("#q").value = p.get("q"); if (p.get("law")) $("#law").value = p.get("law"); run(); }
+  if (p.get("law")) lawPicker.set(p.get("law"), false);
+  if (p.get("q")) $("#q").value = p.get("q");
+  if (p.get("q") || p.get("law")) run();
 });
+
+// searchable law picker (combobox). The hidden <select id="law"> holds the value.
+const lawPicker = (() => {
+  const input = $("#lawInput"), list = $("#lawList"), box = $("#lawPick"), sel = $("#law");
+  const ALL = { id: "", title: "គ្រប់ច្បាប់ទាំងអស់", year: null };
+  let items = [ALL], shown = [], active = 0;
+
+  // loose matching: lowercase, Khmer digits -> 0-9, drop zero-width chars, unify ឲ/ឱ
+  const norm = s => String(s ?? "").toLowerCase()
+    .replace(/[​-‍]/g, "").replace(/ឲ/g, "ឱ")
+    .replace(/[០-៩]/g, d => "០១២៣៤៥៦៧៨៩".indexOf(d));
+  const label = it => it.title + (it.year ? ` (${km(it.year)})` : "");
+  // mark the first search term in the title (only when normalising kept the length)
+  const highlight = (text, terms) => {
+    const n = norm(text), t = terms[0], i = t ? n.indexOf(t) : -1;
+    if (i < 0 || n.length !== text.length) return esc(text);
+    return esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + t.length)) + "</mark>" + esc(text.slice(i + t.length));
+  };
+
+  function render(query) {
+    const terms = norm(query).split(/\s+/).filter(Boolean);
+    shown = terms.length ? items.filter(it => it.id && terms.every(t => it.key.includes(t))) : items;
+    active = Math.max(0, shown.findIndex(it => it.id === sel.value));
+    list.innerHTML = shown.length
+      ? shown.map((it, i) => `<li role="option" id="law-opt-${i}" data-i="${i}" aria-selected="${it.id === sel.value}">` +
+          `${highlight(it.title, terms)}${it.year ? `<span class="yr">${km(it.year)}</span>` : ""}</li>`).join("")
+      : `<li class="empty">រកមិនឃើញច្បាប់</li>`;
+    move(0);
+  }
+  function move(d) {
+    if (!shown.length) return;
+    active = (active + d + shown.length) % shown.length;
+    list.querySelectorAll("li").forEach((li, i) => li.classList.toggle("active", i === active));
+    const li = list.children[active];
+    input.setAttribute("aria-activedescendant", li.id);
+    li.scrollIntoView({ block: "nearest" });
+  }
+  function open() {
+    if (!list.hidden) return;
+    list.hidden = false; box.classList.add("open"); input.setAttribute("aria-expanded", "true");
+    const cur = items.find(it => it.id === sel.value) || ALL;
+    input.placeholder = cur.id ? label(cur) : ALL.title;   // show current choice as hint while typing
+    input.value = ""; render("");
+  }
+  function close() {
+    list.hidden = true; box.classList.remove("open"); input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+    const cur = items.find(it => it.id === sel.value) || ALL;
+    input.placeholder = ALL.title;
+    input.value = cur.id ? label(cur) : "";   // empty -> placeholder shows "all laws"
+  }
+  function set(id, fire = true) {
+    const changed = sel.value !== id;
+    sel.value = id;
+    if (sel.value !== id) sel.value = "";      // unknown id -> all laws
+    close();
+    if (fire && changed) sel.dispatchEvent(new Event("change"));
+  }
+
+  input.addEventListener("focus", open);
+  input.addEventListener("click", open);
+  input.addEventListener("input", () => { if (list.hidden) open(); render(input.value); });
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); list.hidden ? open() : move(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
+    else if (e.key === "Enter") { e.preventDefault(); if (!list.hidden && shown[active]) { set(shown[active].id); input.blur(); } }
+    else if (e.key === "Escape") { close(); input.blur(); }
+    else if (e.key === "Tab") close();
+  });
+  list.addEventListener("mousedown", e => e.preventDefault()); // keep focus while clicking
+  list.addEventListener("click", e => {
+    const li = e.target.closest("li[data-i]");
+    if (li) { set(shown[+li.dataset.i].id); input.blur(); }
+  });
+  input.addEventListener("blur", close);
+  // clicking the pill's icon/caret focuses the input — but not clicks inside the list
+  box.addEventListener("click", e => { if (e.target !== input && !list.contains(e.target)) input.focus(); });
+
+  return {
+    init(laws) {
+      items = [ALL, ...laws.map(l => ({ id: l.law_id, title: l.title, year: l.year,
+        key: norm(l.title + " " + (l.year ?? "")) }))];
+      for (const l of laws) {
+        const o = document.createElement("option");
+        o.value = l.law_id; o.textContent = l.title;
+        sel.append(o);
+      }
+      close();
+    },
+    set,
+  };
+})();
+
+const card = (r, i, showLaw = true) => `
+    <article class="card" style="animation-delay:${Math.min(i, 10) * 35}ms">
+      <div class="card-top">
+        <span class="badge">${r.kind === "annex" ? "ឧបសម្ព័ន្ធ" : "មាត្រា " + esc(r.article_no)}</span>
+        ${showLaw ? `<span class="law">${esc(r.law_title)}${r.year ? ` <span class="year">· ${km(r.year)}</span>` : ""}</span>` : ""}
+      </div>
+      <h2>${r.article_title ? esc(r.article_title) : "មាត្រា " + esc(r.article_no)}</h2>
+      ${r.path.length ? `<div class="crumbs">${r.path.map(esc).join("<i>›</i>")}</div>` : ""}
+      <div class="snip">${r.snippet_html}</div>
+      <button class="more" data-id="${esc(r.id)}"><span>អានមាត្រាពេញ</span>${chevron}</button>
+    </article>`;
+
+let runId = 0;   // ignore responses from an older request (user changed filter quickly)
+const PAGE = 50;
+
+// no query + a law selected -> list every article of that law, in order
+async function browseLaw(law, offset = 0) {
+  const my = offset ? runId : ++runId;
+  document.body.classList.add("searched");
+  if (!offset) {
+    history.replaceState(null, "", "?" + new URLSearchParams({ law }));
+    $("#summary").hidden = true;
+    $("#results").innerHTML = `<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>`;
+  }
+  const res = await fetch("/api/law?" + new URLSearchParams({ id: law, offset, limit: PAGE }));
+  if (my !== runId) return;
+  if (!res.ok) { $("#results").innerHTML = `<div class="empty"><div>រកមិនឃើញច្បាប់នេះទេ</div></div>`; return; }
+  const data = await res.json();
+
+  const title = $("#lawInput").value || data.results[0]?.law_title || "";
+  $("#summary").hidden = false;
+  $("#summary").innerHTML = `<b>${esc(title)}</b> · មាត្រាទាំងអស់ <b>${km(data.total)}</b>`;
+  if (!offset) $("#results").innerHTML = "";   // drop the loading skeletons
+  $("#loadMore")?.remove();
+  $("#results").insertAdjacentHTML("beforeend", data.results.map((r, i) => card(r, i, false)).join(""));
+  const next = offset + data.results.length;
+  if (next < data.total) {
+    $("#results").insertAdjacentHTML("beforeend",
+      `<button class="loadmore" id="loadMore" data-law="${esc(law)}" data-next="${next}">
+         បង្ហាញបន្ថែម <span>(${km(next)} / ${km(data.total)})</span></button>`);
+  }
+}
 
 async function run() {
   const q = $("#q").value.trim();
-  if (!q) return;
-  document.body.classList.add("searched");
   const law = $("#law").value;
+  if (!q) { if (law) browseLaw(law); return; }
+  const my = ++runId;
+  document.body.classList.add("searched");
   const params = new URLSearchParams({ q, mode: $("#mode").value, k: 30 });
+  for (const [name, v] of Object.entries(bm25.values())) params.set(name, v);
   if (law) params.set("law", law);
   const url = new URLSearchParams({ q }); if (law) url.set("law", law);
   history.replaceState(null, "", "?" + url);
@@ -325,6 +521,7 @@ async function run() {
   $("#results").innerHTML = `<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>`;
   const t0 = performance.now();
   const data = await (await fetch("/api/search?" + params)).json();
+  if (my !== runId) return;
   const ms = Math.round(performance.now() - t0);
 
   if (!data.results.length) {
@@ -335,17 +532,7 @@ async function run() {
   }
   $("#summary").hidden = false;
   $("#summary").innerHTML = `រកឃើញ <b>${km(data.results.length)}</b> មាត្រា · ${km(ms)} មិល្លីវិនាទី`;
-  $("#results").innerHTML = data.results.map((r, i) => `
-    <article class="card" style="animation-delay:${Math.min(i, 10) * 35}ms">
-      <div class="card-top">
-        <span class="badge">មាត្រា ${esc(r.article_no)}</span>
-        <span class="law">${esc(r.law_title)}${r.year ? ` <span class="year">· ${km(r.year)}</span>` : ""}</span>
-      </div>
-      <h2>${r.article_title ? esc(r.article_title) : "មាត្រា " + esc(r.article_no)}</h2>
-      ${r.path.length ? `<div class="crumbs">${r.path.map(esc).join("<i>›</i>")}</div>` : ""}
-      <div class="snip">${r.snippet_html}</div>
-      <button class="more" data-id="${esc(r.id)}"><span>អានមាត្រាពេញ</span>${chevron}</button>
-    </article>`).join("");
+  $("#results").innerHTML = data.results.map((r, i) => card(r, i)).join("");
 }
 
 function goHome() {
@@ -357,8 +544,44 @@ function goHome() {
 
 $("#f").addEventListener("submit", e => { e.preventDefault(); run(); });
 $("#home").addEventListener("click", () => document.body.classList.contains("searched") && goHome());
-$("#law").addEventListener("change", () => $("#q").value.trim() && run());
-$("#mode").addEventListener("change", () => $("#q").value.trim() && run());
+$("#law").addEventListener("change", () => {
+  // with a query: re-search inside the law; without: browse the law (or go home if "all laws")
+  if ($("#q").value.trim() || $("#law").value) run();
+  else if (document.body.classList.contains("searched")) goHome();
+});
+$("#results").addEventListener("click", e => {
+  const b = e.target.closest("#loadMore");
+  if (b) { b.disabled = true; browseLaw(b.dataset.law, +b.dataset.next); }
+});
+$("#mode").addEventListener("change", () => { bm25.syncMode(); $("#q").value.trim() && run(); });
+
+// BM25 k1 / b inputs. Only values that differ from the index defaults are sent.
+const bm25 = (() => {
+  const k1 = $("#k1"), b = $("#b"), pill = $("#bm25Pill"), reset = $("#bm25Reset");
+  let def = { k1: 1.2, b: 0.75 }, timer;
+  const valid = el => el.value !== "" && el.checkValidity();
+  function paint() {
+    for (const el of [k1, b]) el.classList.toggle("changed", valid(el) && +el.value !== def[el.id]);
+    reset.hidden = !(k1.classList.contains("changed") || b.classList.contains("changed"));
+  }
+  function onEdit() {
+    paint();
+    clearTimeout(timer);   // debounce: re-run shortly after the user stops typing / clicking arrows
+    timer = setTimeout(() => { if (valid(k1) && valid(b) && $("#q").value.trim()) run(); }, 350);
+  }
+  k1.addEventListener("input", onEdit); b.addEventListener("input", onEdit);
+  reset.addEventListener("click", () => { k1.value = def.k1; b.value = def.b; onEdit(); });
+  return {
+    init(d) { if (d) def = d; k1.value = def.k1; b.value = def.b; paint(); this.syncMode(); },
+    // dense mode ignores BM25, so dim the pill
+    syncMode() { pill.classList.toggle("off", $("#mode").value === "dense"); },
+    values() {
+      const out = {};
+      for (const el of [k1, b]) if (valid(el) && +el.value !== def[el.id]) out[el.id] = el.value;
+      return out;
+    },
+  };
+})();
 document.querySelector(".chips").addEventListener("click", e => {
   if (e.target.classList.contains("chip")) { $("#q").value = e.target.textContent; run(); }
 });

@@ -38,9 +38,10 @@ def load_articles() -> list[dict]:
 
 
 def context_header(a: dict) -> str:
+    """This just produce strings of concated metatdata of a documents"""
     parts = [a["title_km"]]
     parts += [a[k] for k in ("book", "chapter", "section", "subsection") if a.get(k)]
-    head = f"មាត្រា {a['article_no']}"
+    head = "" if a.get("kind") == "annex" else f"មាត្រា {a['article_no']}"
     if a.get("article_title"):
         head += f" {a['article_title']}"
     parts.append(head)
@@ -48,6 +49,7 @@ def context_header(a: dict) -> str:
 
 
 def searchable_text(a: dict) -> str:
+    """This function produces all text combined of it metadata and the content inside it, that can be saerch by user query"""
     # article title counted twice = a small boost for title matches
     title = a.get("article_title") or ""
     return "\n".join([context_header(a), title, a["text"]])
@@ -56,7 +58,7 @@ def searchable_text(a: dict) -> str:
 # ------------------------------------------------------------------ BM25
 def build_bm25(articles: list[dict]) -> None:
     t0 = time.time()
-    postings: dict[str, list[tuple[int, int]]] = defaultdict(list)
+    postings: dict[str, list[tuple[int, int]]] = defaultdict(list) #inverted index
     doc_len = np.zeros(len(articles), dtype=np.float32)
     for i, a in enumerate(articles):
         tf = Counter(tokenize(searchable_text(a)))
@@ -101,7 +103,8 @@ def build_dense(articles: list[dict], model_name: str, chunk_chars: int, batch: 
     from sentence_transformers import SentenceTransformer
     import torch
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = ("cuda" if torch.cuda.is_available()
+              else "mps" if torch.backends.mps.is_available() else "cpu")
     print(f"Dense: loading {model_name} on {device} ...")
     model = SentenceTransformer(model_name, device=device)
     if device == "cuda":

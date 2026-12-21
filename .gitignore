@@ -1,4 +1,10 @@
 .venv/
 __pycache__/
-data/index/
 *.pyc
+.DS_Store
+.ipynb_checkpoints/
+
+# generated: rebuild with src/build_index.py
+data/index/
+# generated: python src/parse.py --dry-run
+data/processed/parse_diff.md

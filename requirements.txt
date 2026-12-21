@@ -2,7 +2,11 @@ numpy
 fastapi
 uvicorn[standard]
 
-# Optional, for semantic search later (~6 GB incl. model download):
-#   pip install torch --index-url https://download.pytorch.org/whl/cu128
-#   pip install sentence-transformers
-#   python src/build_index.py          (without --no-dense)
+# Optional: semantic + hybrid search (~6 GB incl. the BGE-M3 model download)
+#   NVIDIA GPU:      pip install torch --index-url https://download.pytorch.org/whl/cu128
+#   Mac / CPU only:  pip install torch
+#   then:            pip install sentence-transformers
+#                    python src/build_index.py          (without --no-dense)
+#
+# Optional: RAG notebook (notebooks/rag_test.ipynb)
+#   pip install transformers accelerate jupyter

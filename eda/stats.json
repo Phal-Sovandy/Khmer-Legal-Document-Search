@@ -1,0 +1,52 @@
+{
+ "before": {
+  "laws": 64,
+  "records": 8080,
+  "articles": 8080,
+  "annex records": 0,
+  "total chars": 4256635,
+  "total Khmer clusters": 2078854,
+  "median chars / record": 367.0,
+  "mean chars / record": 526.8112623762377,
+  "longest record (chars)": 25520,
+  "embedding chunks": 8984,
+  "records needing >1 chunk": 560,
+  "distinct clusters (unigrams)": 3483
+ },
+ "after": {
+  "laws": 64,
+  "records": 8104,
+  "articles": 8068,
+  "annex records": 36,
+  "total chars": 4336010,
+  "total Khmer clusters": 2113631,
+  "median chars / record": 368.0,
+  "mean chars / record": 535.0456564659428,
+  "longest record (chars)": 46015,
+  "embedding chunks": 9068,
+  "records needing >1 chunk": 561,
+  "distinct clusters (unigrams)": 3976
+ },
+ "noise_before": {
+  "`[IMAGE: …]` lines": 11,
+  "`<!-- … -->` comment lines": 3,
+  "`Current Article number/Page` lines": 10,
+  "translator footnotes (`1055: \"…\"`)": 55,
+  "other English-only lines (5+ words)": 34,
+  "records over 10,000 chars": 9,
+  "records under 30 chars": 1,
+  "records with >5% Latin letters": 26,
+  "exact duplicate texts (extra copies)": 5
+ },
+ "noise_after": {
+  "`[IMAGE: …]` lines": 0,
+  "`<!-- … -->` comment lines": 0,
+  "`Current Article number/Page` lines": 0,
+  "translator footnotes (`1055: \"…\"`)": 0,
+  "other English-only lines (5+ words)": 49,
+  "records over 10,000 chars": 10,
+  "records under 30 chars": 1,
+  "records with >5% Latin letters": 7,
+  "exact duplicate texts (extra copies)": 5
+ }
+}

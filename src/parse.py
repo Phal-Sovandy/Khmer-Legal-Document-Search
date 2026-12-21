@@ -1,6 +1,9 @@
 """Split the Khmer law markdown files into one record per article (មាត្រា).
 
 Usage:  python src/parse.py            (reads data/raw, writes data/processed)
+        python src/parse.py --dry-run  (writes nothing; lists what would change
+                                        versus the current articles.jsonl in
+                                        data/processed/parse_diff.md)
 
 Outputs
   data/processed/articles.jsonl  one JSON object per article
@@ -27,6 +30,32 @@ BOLD = re.compile(r"\*\*|__")
 def clean(line: str) -> str:
     """Remove markdown heading/list/bold markers."""
     return BOLD.sub("", MD_PREFIX.sub("", line)).strip()
+
+
+# Lines that are artifacts of the PDF -> markdown conversion, not law text.
+NOISE = re.compile(
+    r"^<!--.*-->$"                      # converter comments: <!-- Blank Page -->
+    r"|^</?div\b[^>]*>$"                # stray HTML
+    r"|^\[IMAGE:.*\]$"                  # [IMAGE: Seal of the Ministry of Royal Palace]
+    r"|^Current (?:Article number|Page):\s*\d+\.?$"  # converter position markers
+    r'|^\d{3,4}:\s*".*"(?:\s*\(.*\))?\.?$'  # translator footnotes: 1055: "..." (honest manager).
+)
+KHMER = re.compile(r"[\u1780-\u17FF]")
+LATIN_WORD = re.compile(r"[A-Za-z]{2,}")
+
+
+def is_noise(raw: str) -> bool:
+    s = BOLD.sub("", raw).strip()
+    if NOISE.match(s):
+        return True
+    # an English sentence fragment inside Khmer text (no Khmer, ends with ".")
+    return not KHMER.search(s) and len(LATIN_WORD.findall(s)) >= 5 and s.endswith(".")
+
+
+def is_foreign_heading(raw: str, cleaned: str) -> bool:
+    """A markdown heading with no Khmer, e.g. an English table of contents
+    appended after the last article ("### Road Traffic Law")."""
+    return raw.lstrip().startswith("#") and bool(LATIN_WORD.search(cleaned)) and not KHMER.search(cleaned)
 
 
 # ---------------------------------------------------------------- article header
@@ -75,6 +104,26 @@ def parse_filename(path: Path) -> dict:
     return {"law_id": stem, "category": cat, "slug": slug, "title_km": title_km, "year": year}
 
 
+# A markdown heading that starts an annex or glossary at the end of a law.
+# Without this, the annex text is glued onto the law's last article.
+ANNEX = re.compile(r"ឧបសម្ព័ន្ធ|ឧបសម្ពន្ធ|សទ្ទានុក្រម|សន្ទានុក្រម")  # both glossary spellings occur
+
+
+def is_annex_heading(raw: str, cleaned: str) -> bool:
+    return raw.lstrip().startswith("#") and bool(ANNEX.search(cleaned)) and not ARTICLE.match(cleaned)
+
+
+# Headings that close an annex: the law's title block (some files put the annex
+# before the law text) or a table of contents placed after the annex.
+ANNEX_END = {"ច្បាប់", "ព្រះរាជក្រម", "ក្រម", "អនុក្រឹត្យ", "មាតិកា"}
+
+
+def ends_annex(raw: str, cleaned: str) -> bool:
+    if is_article_header(cleaned) or HIER.match(cleaned):
+        return True
+    return raw.lstrip().startswith("#") and cleaned in ANNEX_END
+
+
 def is_article_header(cleaned: str) -> re.Match | None:
     m = ARTICLE.match(cleaned)
     if not m:
@@ -86,7 +135,10 @@ def is_article_header(cleaned: str) -> re.Match | None:
     return m
 
 
-def parse_file(path: Path) -> list[dict]:
+def parse_file(path: Path, cleanup: bool = True) -> list[dict]:
+    """cleanup=False reproduces the original parser, before the data cleaning
+    listed in the README (noise lines, annex records, TOC duplicates). Used by
+    eda/eda.py to compare the data before and after cleaning."""
     meta = parse_filename(path)
     lines = path.read_text(encoding="utf-8").splitlines()
 
@@ -101,6 +153,7 @@ def parse_file(path: Path) -> list[dict]:
             return
         text = "\n".join(cur.pop("_lines")).strip()
         text = re.sub(r"\n{3,}", "\n\n", text)
+        cur["_header_only"] = not text  # nothing below the header line
         rest = cur.pop("_rest")
         # Text on the header line: a short one is the article's title,
         # a long one (or a full sentence ending in ។) is body text.
@@ -114,8 +167,33 @@ def parse_file(path: Path) -> list[dict]:
             articles.append(cur)
         cur = None
 
+    annex: dict | None = None  # current annex block, once one has started
+    annexes: list[dict] = []
+
     for raw in lines:
+        if cleanup and is_noise(raw):
+            continue
         c = clean(raw)
+        if cleanup and c and is_foreign_heading(raw, c):
+            flush()  # English text after the Khmer law: skip until the next article
+            annex = None
+            pending_title_for = None
+            continue
+
+        if cleanup and c and is_annex_heading(raw, c):
+            flush()
+            pending_title_for = None
+            # an annex before any article is a front-matter copy (e.g. in the TOC)
+            annex = {"title": c, "lines": [], "front": not articles}
+            annexes.append(annex)
+            continue
+        if annex is not None:
+            if c and ends_annex(raw, c):
+                annex = None  # normal parsing resumes with this line
+            else:
+                annex["lines"].append(BOLD.sub("", raw.strip()))
+                continue
+
         if not c:
             if cur is not None:
                 cur["_lines"].append("")
@@ -187,10 +265,98 @@ def parse_file(path: Path) -> list[dict]:
         keep.append(a)
     articles = keep[::-1]
 
+    # Drop TOC entries whose long title was taken as body text: nothing below
+    # the header line, and the same article number exists with a real body.
+    if cleanup:
+        with_body = {a["article_no"] for a in articles if not a["_header_only"]}
+        articles = [a for a in articles if not (a["_header_only"] and a["article_no"] in with_body)]
+    for a in articles:
+        del a["_header_only"]
+
+    # Annexes / glossaries become their own records. Drop front-matter copies
+    # when the law also has the annex at the end.
+    if any(not ax["front"] for ax in annexes):
+        annexes = [ax for ax in annexes if not ax["front"]]
+    for ax in annexes:
+        text = re.sub(r"\n{3,}", "\n\n", "\n".join(ax["lines"]).strip())
+        if len(text) < 100:  # heading only, e.g. a flag/emblem image page
+            continue
+        articles.append({
+            **meta, "seq": 0, "article_no": "ឧបសម្ព័ន្ធ", "article_no_int": 0,
+            **{lvl: None for lvl in LEVEL_NAMES},
+            "article_title": ax["title"], "text": text, "kind": "annex",
+        })
+
     for i, art in enumerate(articles):
         art["seq"] = i
         art["id"] = f"{meta['law_id']}#{i}"
     return articles
+
+
+def dry_run(files: list[Path]) -> None:
+    """Parse without writing; report what changes versus the current articles.jsonl."""
+    old = [json.loads(l) for l in open(OUT / "articles.jsonl", encoding="utf-8")]
+    new = [a for p in files for a in parse_file(p)]
+
+    def key(a):  # exact match; the constitution repeats article numbers across amendments
+        return (a["law_id"], a["article_no"], a["text"])
+    new_keys = {key(a) for a in new}
+    old_keys = {key(a) for a in old}
+    new_by_no = {}
+    for a in new:
+        new_by_no.setdefault((a["law_id"], a["article_no"]), []).append(a)
+
+    removed, shrunk, matched_new = [], [], set()
+    for a in old:
+        if key(a) in new_keys:
+            continue
+        # same article with an annex cut off the end?
+        n = next((x for x in new_by_no.get((a["law_id"], a["article_no"]), [])
+                  if key(x) not in old_keys and a["text"].startswith(x["text"])), None)
+        if n:
+            shrunk.append((a, n))
+            matched_new.add(n["id"])
+        else:
+            removed.append(a)
+    added = [a for a in new if key(a) not in old_keys and a["id"] not in matched_new]
+
+    def short(law_id):
+        return law_id.split("-ច្បាប់")[0].split("-ក្រម")[0][:40]
+
+    out = ["# Parser cleanup preview", "",
+           f"Articles now: {len(old)} → after cleanup: {len(new)}", ""]
+    out += [f"## Removed ({len(removed)})", "",
+            "| old id | law | art. | chars | text |", "|---|---|---|---|---|"]
+    for a in removed:
+        t = a["text"][:90].replace("\n", " ").replace("|", "/")
+        out.append(f"| #{a['seq']} | {short(a['law_id'])} | {a['article_no']} | {len(a['text'])} | {t} |")
+    out += ["", f"## Annex split off the last article ({len(shrunk)})", "",
+            "| law | art. | chars before → after |", "|---|---|---|"]
+    for a, n in shrunk:
+        out.append(f"| {short(a['law_id'])} | {a['article_no']} | {len(a['text'])} → {len(n['text'])} |")
+    out += ["", f"## New records ({len(added)})", "",
+            "| law | art. | title | chars |", "|---|---|---|---|"]
+    for a in added:
+        out.append(f"| {short(a['law_id'])} | {a['article_no']} | {(a['article_title'] or '')[:60]} | {len(a['text'])} |")
+
+    # Eval labels point at old ids; show which ones would break.
+    qpath = ROOT / "eval" / "queries.jsonl"
+    if qpath.exists():
+        removed_ids = {a["id"] for a in removed}
+        hits = []
+        for line in open(qpath, encoding="utf-8"):
+            q = json.loads(line)
+            for aid in set(q["relevant"]) | set(q.get("judged", [])):
+                if aid in removed_ids:
+                    hits.append(f"- {q['qid']}: {aid} (grade {q['relevant'].get(aid, 0)})")
+        out += ["", f"## Eval labels on removed records ({len(hits)})", ""] + (hits or ["none"])
+        out += ["", "Ids after a removed record in the same law shift down; "
+                "the rebuild remaps eval/queries.jsonl by (law, article no., text)."]
+
+    dest = OUT / "parse_diff.md"
+    dest.write_text("\n".join(out) + "\n", encoding="utf-8")
+    print(f"{len(old)} -> {len(new)} articles; removed {len(removed)}, "
+          f"annex split {len(shrunk)}, new {len(added)}. Preview: {dest}")
 
 
 def main() -> None:
@@ -198,6 +364,9 @@ def main() -> None:
     files = sorted(RAW.glob("*.md"))
     if not files:
         sys.exit(f"No .md files in {RAW}")
+    if "--dry-run" in sys.argv:
+        dry_run(files)
+        return
     laws, total = [], 0
     with open(OUT / "articles.jsonl", "w", encoding="utf-8") as f:
         for p in files:
