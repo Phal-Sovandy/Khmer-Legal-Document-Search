@@ -1,9 +1,68 @@
 # Khmer Legal Document Search
 
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![FastAPI](https://img.shields.io/badge/backend-FastAPI-009688)
+![Laws](https://img.shields.io/badge/laws-64-orange)
+![Articles](https://img.shields.io/badge/articles-8%2C104-orange)
+![nDCG@10](https://img.shields.io/badge/hybrid%20nDCG%4010-0.850-brightgreen)
+
 Search Cambodian laws (in Khmer) article by article (មាត្រា), using keyword
 search, meaning-based (semantic) search, or both combined. The project also
 contains an evaluation set of 100 Khmer questions with relevance labels, used to
 compare the three search modes with standard IR metrics.
+
+## Demo
+
+![Demo: searching Cambodian laws in Khmer](assets/demo.gif)
+
+*Full-quality video: [assets/demo.mp4](assets/demo.mp4).*
+
+Type a question in Khmer and get the matching articles ranked by relevance.
+Each result shows the law, the article number and its place in the law
+(book › chapter › section), with the matched words highlighted. Expand a result
+to read the full article.
+
+## Features
+
+- **Three search modes:** BM25 keyword search, BGE-M3 semantic search, and a
+  hybrid of the two (the default).
+- **Built for Khmer:** a tokenizer for text without spaces, and normalization
+  of common spelling variants and Khmer/Arabic digits.
+- **Article-level results:** 64 laws split into 8,104 articles and annexes,
+  each with its full chapter path.
+- **Web UI:** highlighted matches, expandable full text and a dark mode,
+  served by a small FastAPI backend.
+- **Measured quality:** 100 labelled Khmer questions scored with MRR, MAP,
+  nDCG, precision, recall and Hit@k. Hybrid search finds a relevant article in
+  the top 10 for every question.
+- **Repeatable data cleaning:** the raw files are never edited, and every
+  cleaning rule lives in one parser.
+
+## Quick start
+
+```bash
+git clone https://github.com/Phal-Sovandy/Khmer-Legal-Document-Search.git
+cd Khmer-Legal-Document-Search
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python src/build_index.py --no-dense   # keyword index only, takes seconds
+python app/server.py                   # open http://127.0.0.1:8000
+```
+
+For semantic and hybrid search, see [Setup](#setup).
+
+## Contents
+
+- [Data source & disclaimer](#data-source--disclaimer)
+- [Layout](#layout)
+- [Setup](#setup)
+- [Pipeline](#pipeline)
+- [How it works](#how-it-works)
+- [Data cleaning](#data-cleaning)
+- [Exploratory data analysis](#exploratory-data-analysis)
+- [Evaluation](#evaluation)
+- [RAG notebook](#rag-notebook)
+- [Known data issues](#known-data-issues-in-the-source-files)
 
 ## Data source & disclaimer
 
@@ -21,7 +80,7 @@ version of a law before relying on it.
 
 ## Layout
 
-```
+```text
 data/
   raw/                  64 Khmer law files (.md) from cambodia-law-dataset (never edited)
   processed/
@@ -47,7 +106,7 @@ eda/
   report.md, figures/   its output: tables, findings and charts
 notebooks/
   rag_test.ipynb        RAG smoke test: BM25 top-k -> small Qwen model
-db/                     PostgreSQL schemas (BM25 in SQL, pgvector); not used yet
+assets/                 demo video and GIF shown in this README
 ```
 
 ## Setup
