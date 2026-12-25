@@ -1,10 +1,25 @@
 # Khmer Legal Document Search
 
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![FastAPI](https://img.shields.io/badge/backend-FastAPI-009688)
-![Laws](https://img.shields.io/badge/laws-64-orange)
-![Articles](https://img.shields.io/badge/articles-8%2C104-orange)
-![nDCG@10](https://img.shields.io/badge/hybrid%20nDCG%4010-0.850-brightgreen)
+<p>
+  <img src="https://img.shields.io/badge/version-0.1.0-2f80ed" alt="version 0.1.0">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6a9f2a" alt="license MIT"></a>
+  <img src="https://img.shields.io/badge/Python-%E2%89%A53.9-3776AB?logo=python&logoColor=white" alt="Python 3.9+">
+  <img src="https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch 2.0+">
+  <img src="https://img.shields.io/badge/Hugging%20Face-sentence--transformers-FFB000?logo=huggingface&logoColor=white" alt="Hugging Face sentence-transformers">
+  <img src="https://img.shields.io/badge/embeddings-BGE--M3-7b42bc" alt="BGE-M3 embeddings">
+  <img src="https://img.shields.io/badge/NumPy-BM25-013243?logo=numpy&logoColor=white" alt="NumPy">
+  <img src="https://img.shields.io/badge/pandas-EDA-150458?logo=pandas&logoColor=white" alt="pandas">
+  <img src="https://img.shields.io/badge/Matplotlib-charts-11557c" alt="Matplotlib">
+  <img src="https://img.shields.io/badge/Jupyter-RAG%20notebook-F37626?logo=jupyter&logoColor=white" alt="Jupyter">
+</p>
+<p>
+  <img src="https://img.shields.io/badge/laws-64-e67e22" alt="64 laws">
+  <img src="https://img.shields.io/badge/articles-8%2C104-e67e22" alt="8,104 articles">
+  <img src="https://img.shields.io/badge/eval%20questions-100-e67e22" alt="100 eval questions">
+  <img src="https://img.shields.io/badge/hybrid%20nDCG%4010-0.850-2ea44f" alt="hybrid nDCG@10 0.850">
+  <img src="https://img.shields.io/badge/hybrid%20Hit%4010-100%25-2ea44f" alt="hybrid Hit@10 100%">
+</p>
 
 Search Cambodian laws (in Khmer) article by article (មាត្រា), using keyword
 search, meaning-based (semantic) search, or both combined. The project also
@@ -63,6 +78,10 @@ For semantic and hybrid search, see [Setup](#setup).
 - [Evaluation](#evaluation)
 - [RAG notebook](#rag-notebook)
 - [Known data issues](#known-data-issues-in-the-source-files)
+- [Tech stack](#tech-stack)
+- [Contributing](#contributing)
+- [License](#license)
+- [Acknowledgements](#acknowledgements)
 
 ## Data source & disclaimer
 
@@ -107,6 +126,7 @@ eda/
 notebooks/
   rag_test.ipynb        RAG smoke test: BM25 top-k -> small Qwen model
 assets/                 demo video and GIF shown in this README
+.github/                issue and pull request templates
 ```
 
 ## Setup
@@ -300,3 +320,41 @@ or SEA-LION) before judging the approach.
 - Some criminal procedure articles are near-duplicates of each other (for
   example arts. 48 and 304 on immediate appearance), which can fill two result
   slots with the same content.
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Language | Python 3.9+ |
+| Keyword search | BM25 written from scratch with NumPy, and a custom Khmer tokenizer |
+| Semantic search | [BGE-M3](https://huggingface.co/BAAI/bge-m3) through sentence-transformers and PyTorch (CUDA, MPS or CPU) |
+| Web app | FastAPI and Uvicorn, with a single-page HTML/JS front end |
+| Evaluation | Custom scripts for MRR, MAP, nDCG, P/R/F1@k and Hit@k |
+| Data analysis | pandas and Matplotlib |
+| RAG experiment | Jupyter, Hugging Face Transformers, Qwen2.5 |
+
+## Contributing
+
+Contributions are welcome: bug reports, bad search results, data fixes, and
+checks of the evaluation labels by Khmer speakers. Please read the
+[contributing guide](CONTRIBUTING.md) before opening a pull request, and follow
+the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately
+as described in [SECURITY.md](SECURITY.md). Changes are listed in the
+[changelog](CHANGELOG.md).
+
+## License
+
+The code and documentation are released under the [MIT License](LICENSE).
+
+The legal texts in `data/raw/` and the files derived from them in
+`data/processed/` come from
+[cambodia-law-dataset](https://github.com/rinn7e/cambodia-law-dataset) and
+remain under its **GPL-2.0** license.
+
+## Acknowledgements
+
+- [cambodia-law-dataset](https://github.com/rinn7e/cambodia-law-dataset) for
+  collecting the Khmer legal texts.
+- [BAAI](https://huggingface.co/BAAI/bge-m3) for the BGE-M3 embedding model.
+- [Contributor Covenant](https://www.contributor-covenant.org) for the code of
+  conduct.

@@ -10,3 +10,6 @@ uvicorn[standard]
 #
 # Optional: RAG notebook (notebooks/rag_test.ipynb)
 #   pip install transformers accelerate jupyter
+#
+# Optional: data analysis report (eda/eda.py)
+#   pip install pandas matplotlib
